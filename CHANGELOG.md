@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
 ## Unreleased
 
+**Added**
+
+* Added latest OCI region codes
+
 ## 5.5.5 - 2026-11-20
 
 **Added**
