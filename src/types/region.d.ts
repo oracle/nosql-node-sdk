@@ -125,6 +125,11 @@ export class Region {
     static readonly AF_NAIROBI_1: Region;
 
     /**
+     * Realm: OC1, RegionID: af-settat-1, RegionKey: MUA
+     */
+    static readonly AF_SETTAT_1: Region;
+
+    /**
      * Realm: OC1, RegionID: ap-batam-1, RegionKey: HSG
      */
     static readonly AP_BATAM_1: Region;
@@ -150,6 +155,11 @@ export class Region {
     static readonly AP_HYDERABAD_1: Region;
 
     /**
+     * Realm: OC1, RegionID: ap-kualalumpur-1, RegionKey: JBZ
+     */
+    static readonly AP_KUALALUMPUR_1: Region;
+
+    /**
      * Realm: OC1, RegionID: ap-kulai-1, RegionKey: FYV
      */
     static readonly AP_KULAI_1: Region;
@@ -173,6 +183,11 @@ export class Region {
      * Realm: OC1, RegionID: ap-osaka-1, RegionKey: KIX
      */
     static readonly AP_OSAKA_1: Region;
+
+    /**
+     * Realm: OC1, RegionID: ap-pathumthani-2, RegionKey: JDG
+     */
+    static readonly AP_PATHUMTHANI_2: Region;
 
     /**
      * Realm: OC1, RegionID: ap-seoul-1, RegionKey: ICN
@@ -345,6 +360,11 @@ export class Region {
     static readonly US_ABILENE_1: Region;
 
     /**
+     * Realm: OC1, RegionID: us-abilene-2, RegionKey: JCN
+     */
+    static readonly US_ABILENE_2: Region;
+
+    /**
      * Realm: OC1, RegionID: us-ashburn-1, RegionKey: IAD
      */
     static readonly US_ASHBURN_1: Region;
@@ -373,6 +393,11 @@ export class Region {
      * Realm: OC1, RegionID: us-desmoines-1, RegionKey: KQQ
      */
     static readonly US_DESMOINES_1: Region;
+
+    /**
+     * Realm: OC1, RegionID: us-fargo-1, RegionKey: HZZ
+     */
+    static readonly US_FARGO_1: Region;
 
     /**
      * Realm: OC1, RegionID: us-lenexa-1, RegionKey: LXO
@@ -795,9 +820,29 @@ export class Region {
     static readonly SA_RIODEJANEIRO_1: Region;
 
     /**
+     * Realm: OC52, RegionID: sa-saopaulo-2, RegionKey: SHH
+     */
+    static readonly SA_SAOPAULO_2: Region;
+
+    /**
+     * Realm: OC53, RegionID: sa-charlieville-2, RegionKey: PZN
+     */
+    static readonly SA_CHARLIEVILLE_2: Region;
+
+    /**
+     * Realm: OC53, RegionID: sa-nassau-1, RegionKey: RTO
+     */
+    static readonly SA_NASSAU_1: Region;
+
+    /**
      * Realm: OC54, RegionID: sa-belenzinho-1, RegionKey: TRX
      */
     static readonly SA_BELENZINHO_1: Region;
+
+    /**
+     * Realm: OC54, RegionID: sa-buenosaires-2, RegionKey: AFH
+     */
+    static readonly SA_BUENOSAIRES_2: Region;
 
     /**
      * Realm: OC54, RegionID: sa-saopaulo-3, RegionKey: LMP
@@ -838,6 +883,11 @@ export class Region {
      * Realm: OC62, RegionID: us-tukwila-7, RegionKey: XAC
      */
     static readonly US_TUKWILA_7: Region;
+
+    /**
+     * Realm: OC64, RegionID: ap-kyushu-1, RegionKey: JCZ
+     */
+    static readonly AP_KYUSHU_1: Region;
 
     /**
      * Realm: OC64, RegionID: ap-tokyo-2, RegionKey: JCU
