@@ -485,13 +485,15 @@ export interface Config {
  * depending on what limits the system has for DDL operations.  You may
  * disable automatic retries for this error by setting
  * {@link controlOpBaseDelay} to null.</li>
- * <li>Network errors (see {@link ErrorCode.NETWORK_ERROR}) and errors caused
- * by unavailability of security information (see
- * {@link ErrorCode.SECURITY_INFO_UNAVAILABLE}) are always retried regardless
- * of the number of retries reached without regard to
- * {@link maxRetries}.  As for other errors, the retries are
- * stopped when operation timeout is reached that results in
- * {@link NoSQLTimeoutError}.</li>
+ * <li>On a transport error (see {@link ErrorCode.NETWORK_ERROR}), the driver
+ * reports the error directly for writes, DDL, and queries that are not known
+ * to be read-only, including unprepared queries. The request may already
+ * have taken effect. This applies even with a custom retry handler.
+ * For other operations, the default handler retries transport errors
+ * regardless of {@link maxRetries}. It also retries errors
+ * caused by unavailable security information (see
+ * {@link ErrorCode.SECURITY_INFO_UNAVAILABLE}) regardless of that limit.
+ * Retries stop at the operation timeout with {@link NoSQLTimeoutError}.</li>
  * <li>When the retry is caused by unavailability of security information as
  * determined by {@link ErrorCode.SECURITY_INFO_UNAVAILABLE } the algorithm
  * starts with constant delay of {@link secInfoBaseDelay} for a
