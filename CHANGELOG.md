@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
 **Added**
 
+* Added per-store topology tracking so advanced queries through a proxy serving
+  multiple stores use the correct store's shard topology across all batches.
+
 * Added latest OCI region codes
 
 ## 5.5.5 - 2026-11-20
