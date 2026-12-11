@@ -1062,6 +1062,7 @@ describe('Stats unit test', function() {
             const port = server.address().port;
             const client = createTestHttpClient(`http://127.0.0.1:${port}`);
             const op = Object.assign(createTestOp('GetOp'), {
+                shouldRetryTransport: () => true,
                 serialize: (_pm, buf) => client._pm.addChunk(buf,
                     requestBody),
                 deserialize: () => ({ ok: true })

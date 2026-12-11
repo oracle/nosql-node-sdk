@@ -13,6 +13,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
 * Added latest OCI region codes
 
+## 5.5.5 - 2026-11-20
+
+**Added**
+
+* Added latest OCI region codes
+
 **Fixed**
 
 * Enable hostname verification for OKE workloads.

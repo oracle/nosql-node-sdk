@@ -15,6 +15,7 @@
         "test/unit/write_many.js",
         "test/unit/query.js",
         "test/unit/topology.js",
+        "test/unit/transport_retry.js",
         "test/unit/stats.js",
         "test/unit/stats_control.js",
         "test/functional/stats.js",
