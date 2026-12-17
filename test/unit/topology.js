@@ -352,10 +352,38 @@ describe('Per-store topology', function() {
         await client.query(ps);
     });
 
+    it('rejects a store-aware prepared query on the legacy binary protocol',
+        async () => {
+            cache({ stp: [topo()] });
+            transport._pm = BinaryProtocolManager;
+            let serialized = false;
+            transport._executeOnce = async (op, req) => {
+                const buf = transport._pm.getBuffer();
+                try {
+                    op.serialize(transport._pm, buf, req);
+                    serialized = true;
+                } finally {
+                    transport._pm.releaseBuffer(buf);
+                }
+            };
+
+            let err;
+            try {
+                await client.query(prepared());
+            } catch (e) {
+                err = e;
+            }
+
+            expect(err).to.be.instanceOf(NoSQLQueryError);
+            expect(err.message).to.include('legacy binary protocol');
+            expect(err.message).to.include('Prepare the query again');
+            expect(serialized).to.equal(false);
+        });
+
     it('leaves binary query serialization unchanged by per-store metadata',
         () => {
             const req = {
-                prepStmt: prepared(),
+                prepStmt: prepared(null),
                 _queryVersion: 3,
                 opt: { requestTimeout: 1000, consistency: client._config
                     .consistency }
@@ -371,7 +399,7 @@ describe('Per-store topology', function() {
             expect(after.buffer.slice()).to.deep.equal(before.buffer.slice());
         });
 
-    it('retains V3 NSON payload topology without adding a store id', () => {
+    it('includes the bound store id in V3 NSON query payloads', () => {
         const req = {
             prepStmt: prepared(),
             _queryVersion: 3,
@@ -387,8 +415,22 @@ describe('Per-store topology', function() {
         const request = decode(nw.buffer);
         expect(request.h.ts).to.equal(7);
         expect(request.p.ts).to.equal(3);
-        expect(request.p).not.to.have.property('sid');
+        expect(request.p.sid).to.equal('store1');
     });
+
+    it('sends store ids for advanced query fetches negotiated at V3',
+        async () => {
+            cache({ stp: [topo()] });
+            transport._queryVersion = 3;
+            respond(() => ({ qr: [] }));
+
+            await client.query(prepared());
+
+            expect(requests).to.have.length(1);
+            expect(requests[0].p.qv).to.equal(3);
+            expect(requests[0].p.sid).to.equal('store1');
+            expect(requests[0].p.si).to.equal(1);
+        });
 
     it('keeps each query executor on its own store', async () => {
         cache({ stp: [topo(), topo('store2', 20, [4, 5])] });

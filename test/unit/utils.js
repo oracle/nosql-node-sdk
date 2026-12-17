@@ -896,7 +896,7 @@ from QueryUtils to verify query results').to.exist;
 
     static runSequential(desc, testFunc, tests) {
         describe(`Running ${desc} using configuration \
-${util.inspect(Utils.config)}`,
+${util.inspect(Utils.config?.endpoint)}`,
         function() {
             this.timeout(DEFAULT_TIMEOUT);
             before(async function() {
